@@ -1,4 +1,4 @@
-FROM python:3.13.18-slim-bookworm
+FROM python:3.13.18-slim-trixie
 
 ARG VERSION
 ARG SEMVER_CORE
