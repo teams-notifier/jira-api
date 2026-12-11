@@ -10,3 +10,5 @@ jira2markdown
 asgi-logger
 opentelemetry-distro
 opentelemetry-exporter-otlp
+# CVE-2026-144304: < 2026.10.18 trusts emSign roots with key-compromised intermediates
+certifi>=2026.10.18
