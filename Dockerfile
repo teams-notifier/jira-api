@@ -1,4 +1,4 @@
-FROM python:3.13.18-slim-bookworm
+FROM python:3.13.18-slim-trixie
 
 ARG VERSION
 ARG SEMVER_CORE
@@ -17,7 +17,11 @@ LABEL org.opencontainers.image.created=${BUILD_DATE}
 LABEL org.opencontainers.image.version=${VERSION}
 LABEL org.opencontainers.image.revision=${COMMIT_SHA}
 
+# Security: the python base image lags behind Debian security updates (e.g. libc6, libssl3t64).
 RUN set -e \
+    && apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
     && useradd -ms /bin/bash -d /app app
 
 WORKDIR /app
